@@ -1,9 +1,9 @@
 # Virtual Nodes Go Temporal
 
-This is the implementation of our paper "Virtual Nodes go Temporal". We propose to add Virtual Nodes to a TGN to enhance its capacity to propagate information within the graph after an event occurence. The VNs are related to communities within the graph, where we consider using an adaptation of K-Means to create these communities.
+This is the implementation of our paper "Virtual Nodes go Temporal". We propose to add Virtual Nodes to a TGN to enhance its capacity to propagate information within the graph after an event occurrence. The VNs are related to communities within the graph, where we consider using an adaptation of K-Means to create these communities.
 
 ## Requirements
-The code is based on the original TGB Implementation. We adapted the implementation to take into account the addition of virtual nodes. Therefore the requirements for to run the code:
+The code is based on the original TGB Implementation. We adapted the implementation to take into account the addition of virtual nodes. Therefore the requirements to run the code:
     1. Having the TGB implementation.
     2. PyTorch Geometric
     3. NetworkX

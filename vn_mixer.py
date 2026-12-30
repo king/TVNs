@@ -4,7 +4,7 @@
     "Virtual Nodes Go Temporal".
     ---
         The script contains the main functions used to generate the communities
-        within a given graph and also propage the information in the VNs.
+        within a given graph and also propagate the information in the VNs.
 """
 
 from typing import Tuple, Optional, Literal, Dict
@@ -56,7 +56,7 @@ def adjacency_random_projection(edge_index: torch.Tensor,
                                 dproj: int = 64,
                                 device: Optional[torch.device] = None) -> torch.Tensor:
     """
-    Computes a projection of a matrix A, by suming randpm features of neighbors.
+    Computes a projection of a matrix A, by summing random features of neighbors.
     Mainly compute the following operation: X ≈ A * R.
     This is useful for the k-means clustering.
     """
@@ -99,7 +99,7 @@ class MeanDegMixer(nn.Module):
 
 def kmeans_pp_init(X: torch.Tensor, k: int, seed: int = 0) -> torch.Tensor:
     """
-    This function initialize the different center (based on the k-means++ approach)
+    This function initializes the different centers (based on the k-means++ approach)
     """
     g = torch.Generator(device=X.device).manual_seed(seed)
     n = X.size(0)
@@ -107,7 +107,7 @@ def kmeans_pp_init(X: torch.Tensor, k: int, seed: int = 0) -> torch.Tensor:
     # First center
     idx = torch.randint(0, n, (1,), generator=g, device=X.device)
     centers[0] = X[idx]
-    # Geneate the rest of centers
+    # Generate the rest of centers
     closest_dist_sq = torch.cdist(X, centers[0:1], p=2).square().squeeze(1)
     for c in range(1, k):
         probs = (closest_dist_sq / closest_dist_sq.sum().clamp_min(1e-12)).clamp_min(1e-12)
@@ -120,7 +120,7 @@ def kmeans_pp_init(X: torch.Tensor, k: int, seed: int = 0) -> torch.Tensor:
 def kmeans_torch(X: torch.Tensor, k: int, iters: int = 20, seed: int = 0) -> torch.Tensor:
     """
     Implementation of the K-Means algorithm, which is based on the Lloyd's k-means.
-    Simply takes a matrix X: [n, d] and return assignment labels: [n] in [0..k-1].
+    Simply takes a matrix X: [n, d] and returns assignment labels: [n] in [0..k-1].
     ---
     The full algorithm is provided in Algorithm 2 of our paper, please refer to that one.
     """
@@ -156,7 +156,7 @@ def build_vn_edge_index(assignment: torch.Tensor,
                         device: Optional[torch.device] = None) -> torch.Tensor:
     """
     This function is to build the VN augmentation, by adding them into the edge_index.
-    Following our paper, we note that following:
+    Following our paper, we note the following:
         - A children is always connected to its corresponding VN
         - The VNs are all connected. Note that this controlled by the "connect" parameter (clique by default).
         - Use "star" or "ring" otherwise.
@@ -177,7 +177,7 @@ def build_vn_edge_index(assignment: torch.Tensor,
         mask = (I != J)
         e_vv = torch.stack([I[mask], J[mask]], dim=0)
 
-    # In case the user want to try other possibles connections (note that in the paper, we didn't include this)
+    # In case the user wants to try other possible connections (note that in the paper, we didn't include this)
     elif connect == "star":
         center = vn_ids[:1]
         leaves = vn_ids[1:]
@@ -204,7 +204,7 @@ def assignment_kmeans_adjacency(edge_index: torch.Tensor,
                                 iters: int = 20,
                                 seed: int = 0) -> torch.Tensor:
     """
-    This function applies the clustering to the input edge_index using the differently previously coded functions.
+    This function applies the clustering to the input edge_index using the different previously coded functions.
     ---
     Note that this is the main algorithm (based on K-Means).
     """
@@ -261,7 +261,7 @@ def assignment_louvain_greedy(edge_index: torch.Tensor, num_nodes: int, k: int) 
         norm = torch.empty_like(labels)
         for new, old in enumerate(keep):
             norm[labels == old] = new
-        # For the leftovers, -1s evently
+        # For the leftovers, -1s evenly
         if (norm == -1).any():
             iso = torch.where(norm == -1)[0]
             for idx, u in enumerate(iso):
@@ -295,7 +295,7 @@ def assignment_louvain_greedy(edge_index: torch.Tensor, num_nodes: int, k: int) 
 
 class VNMixer(nn.Module):
     """
-    This is our VNMixer, which do the message-passing from in the different VNs. Note that here we use a GAT-Based aggregation.
+    This is our VNMixer, which does the message-passing in the different VNs. Note that here we use a GAT-Based aggregation.
     ---
     Note that you need torch_geometric import for the GATConv.
     """

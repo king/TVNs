@@ -53,7 +53,7 @@ def add_inverse_quadruples(df: pd.DataFrame) -> pd.DataFrame:
 def add_inverse_quadruples_np(quadruples: np.array, 
                               num_rels:int) -> np.array:
     """
-    creates an inverse quadruple for each quadruple in quadruples. inverse quadruple swaps subject and objsect, and increases 
+    creates an inverse quadruple for each quadruple in quadruples. inverse quadruple swaps subject and object, and increases 
     relation id by num_rels
     :param quadruples: [np.array] dataset quadruples, [src, relation_id, dst, timestamp ]
     :param num_rels: [int] number of relations that we have originally

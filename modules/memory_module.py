@@ -202,7 +202,7 @@ class DyRepMemory(torch.nn.Module):
         self.aggr_module = aggregator_module
         self.time_enc = TimeEncoder(time_dim)
 
-        assert memory_updater_type in ['gru', 'rnn'], "Memor updater can be either `rnn` or `gru`."
+        assert memory_updater_type in ['gru', 'rnn'], "Memory updater can be either `rnn` or `gru`."
         if memory_updater_type == 'gru':  # for TGN
             self.memory_updater = GRUCell(message_module.out_channels, memory_dim)
         elif memory_updater_type == 'rnn':  # for JODIE & DyRep
