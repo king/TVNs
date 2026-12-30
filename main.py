@@ -42,7 +42,7 @@ from vn_mixer import build_vn_graph_and_mix, VNMixer, MeanDegMixer
 
 class RunningSnapshot:
     """
-        This class keep an edge_index of the edges that have been seen so far, which
+        This class keeps an edge_index of the edges that have been seen so far, which
         is used for the clustering afterwards.
     """
     def __init__(self, num_nodes: int, device):
@@ -81,7 +81,7 @@ def train():
         Train function, which includes the VNs.
         ---
         Main addition consists of adding the VN Mixer part which takes the individual memory and update based
-        on the clusters, otherwise the main component are simialr to those from a classical TGN.
+        on the clusters, otherwise the main components are similar to those from a classical TGN.
     """
 
     model['memory'].train()
@@ -317,7 +317,7 @@ VN_CONNECT = "clique"
 # Other methods such as "random" and "louvain" can also be considered (feel free to edit accordingly).
 ASSIGN_METHOD = "kmeans_adj"
 
-# This the the number of iterations of the clustering method.
+# This is the number of iterations of the clustering method.
 ASSIGN_KW = {"dproj": 64, "iters": args.num_iters}
 
 NUM_NEIGHBORS = 10
@@ -415,7 +415,7 @@ def _save_results_csv(
     filename_prefix=""):
     """
     This is a small function that is used to save the results of Val/Test together
-    with other element such as training time that were reported in the paper.
+    with other elements such as training time that were reported in the paper.
 
     The output is saved in: "<out_dir>/<filename_prefix>mrr.csv"
     """
@@ -554,7 +554,7 @@ for run_idx in range(NUM_RUNS):
             max_test_perf = perf_metric_test
         else:
             count += 1
-            # Here we set the Patience to 5, this a choice as described by our paper.
+            # Here we set the Patience to 5, this is a choice as described by our paper.
             if count == 5:
                 break
 

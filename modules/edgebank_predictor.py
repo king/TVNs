@@ -21,7 +21,7 @@ class EdgeBankPredictor(object):
         pos_prob: float = 1.0,
     ):
         r"""
-        intialize edgebank and specify the memory mode
+        initialize edgebank and specify the memory mode
         Parameters:
             src: source node id of the edges for initialization 
             dst: destination node id of the edges for initialization
@@ -30,7 +30,7 @@ class EdgeBankPredictor(object):
             time_window_ratio: the ratio of the time window length to the total time length         
             pos_prob: the probability of the link existence for the edges in memory   
         """
-        assert memory_mode in ['unlimited', 'fixed_time_window'], "Invalide memory mode for EdgeBank!"
+        assert memory_mode in ['unlimited', 'fixed_time_window'], "Invalid memory mode for EdgeBank!"
         self.memory_mode = memory_mode
         if self.memory_mode == 'fixed_time_window':
             self.time_window_ratio = time_window_ratio
@@ -66,7 +66,7 @@ class EdgeBankPredictor(object):
         elif self.memory_mode == 'fixed_time_window':
             self._update_time_window_memory(src, dst, ts)
         else:
-            raise ValueError("Invalide memory mode!")
+            raise ValueError("Invalid memory mode!")
         
     @property
     def start_time(self) -> int:

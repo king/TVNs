@@ -14,11 +14,11 @@ class EarlyStopMonitor(object):
                 higher_better: bool=True):
         r"""
         Early Stopping Monitor
-        :param: save_model_path: strc, where to save the model
+        :param: save_model_dir: str, where to save the model
         :param: save_model_id: str, an id to save the model with
         :param: tolerance: float, the amount of tolerance of the early stopper
         :param: patience: int, how many round to wait
-        :param: higher_better: whether higher_value of the a metric is better
+        :param: higher_better: whether a higher value of the metric is better
         """
         self.tolerance = tolerance
         self.patience = patience
